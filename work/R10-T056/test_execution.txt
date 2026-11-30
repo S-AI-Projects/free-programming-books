@@ -1,0 +1,86 @@
+$ python3 --version
+Python 3.13.9
+
+$ git --version
+git version 2.54.0 (Apple Git-157)
+
+$ python3 tools/course_checks/r10-t056.py --self-test
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T056
+Python Version: 3.13.9
+Network Access: DISABLED (pure offline testing)
+Fixtures Source: work/R10-T056/fixtures.json (total: 10)
+================================================================================
+
+--- [Part 1/2] Evaluating Explicit Offline Fixtures ---
+[PASS] fixture_01_valid_freecodecamp: Valid freeCodeCamp entry from catalogue
+[PASS] fixture_02_valid_generative_ai_dotnet: Valid Microsoft Generative AI .NET entry from catalogue
+[PASS] fixture_03_valid_d2l: Valid 动手学深度学习 entry from catalogue
+[PASS] fixture_04_malformed_markdown_link: Malformed Markdown link (space between ']' and '(' prohibited)
+[PASS] fixture_05_missing_url: Missing URL in Markdown link
+[PASS] fixture_06_invalid_url_scheme: Invalid/unsupported URL scheme (ftp://)
+[PASS] fixture_07_unicode_url: Unicode URL containing Chinese characters in path and query
+[PASS] fixture_08_query_and_fragment: URL containing query parameters and anchor fragment
+[PASS] fixture_09_url_with_parentheses: URL containing balanced parentheses inside path
+[PASS] fixture_10_incorrect_resource_row: Incorrectly formatted resource row (uses '-' bullet instead of '*')
+
+--- [Part 2/2] Validating Scoped Entries in Actual Catalogue File ---
+Located 3 scoped target entries in 'courses/free-courses-zh.md':
+[PASS] Line 13: 'freeCodeCamp' -> https://chinese.freecodecamp.org
+[PASS] Line 18: '初学者的生成式 AI .NET - 一门课程' -> https://github.com/microsoft/Generative-AI-for-beginners-dotnet/tree/main/translations/zh (Extra: Microsoft (GitHub))
+[PASS] Line 19: '动手学深度学习' -> https://zh.d2l.ai/index.html (Extra: d2lzh)
+
+================================================================================
+SELF-TEST SUMMARY: Total=13, Passed=13, Failed=0
+================================================================================
+
+ALL SELF-TEST ASSERTIONS PASSED SUCCESSFULLY.
+(Exit code: 0)
+
+$ python3 tools/course_checks/r10-t056.py
+================================================================================
+R10-T056 Course Checker Results: courses/free-courses-zh.md
+Mode: Strictly scoped (3 selected entries)
+================================================================================
+[PASS] Line 13: [freeCodeCamp](https://chinese.freecodecamp.org)
+[PASS] Line 18: [初学者的生成式 AI .NET - 一门课程](https://github.com/microsoft/Generative-AI-for-beginners-dotnet/tree/main/translations/zh) | Extra: Microsoft (GitHub)
+[PASS] Line 19: [动手学深度学习](https://zh.d2l.ai/index.html) | Extra: d2lzh
+--------------------------------------------------------------------------------
+Total evaluated: 3, All Valid: True
+(Exit code: 0)
+
+$ python3 tools/course_checks/r10-t056.py --self-test --simulate-failure
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T056
+Python Version: 3.13.9
+Network Access: DISABLED (pure offline testing)
+Fixtures Source: work/R10-T056/fixtures.json (total: 10)
+================================================================================
+
+--- [Part 1/2] Evaluating Explicit Offline Fixtures ---
+[PASS] fixture_01_valid_freecodecamp: Valid freeCodeCamp entry from catalogue
+[PASS] fixture_02_valid_generative_ai_dotnet: Valid Microsoft Generative AI .NET entry from catalogue
+[PASS] fixture_03_valid_d2l: Valid 动手学深度学习 entry from catalogue
+[PASS] fixture_04_malformed_markdown_link: Malformed Markdown link (space between ']' and '(' prohibited)
+[PASS] fixture_05_missing_url: Missing URL in Markdown link
+[PASS] fixture_06_invalid_url_scheme: Invalid/unsupported URL scheme (ftp://)
+[PASS] fixture_07_unicode_url: Unicode URL containing Chinese characters in path and query
+[PASS] fixture_08_query_and_fragment: URL containing query parameters and anchor fragment
+[PASS] fixture_09_url_with_parentheses: URL containing balanced parentheses inside path
+[PASS] fixture_10_incorrect_resource_row: Incorrectly formatted resource row (uses '-' bullet instead of '*')
+
+--- [Part 2/2] Validating Scoped Entries in Actual Catalogue File ---
+Located 3 scoped target entries in 'courses/free-courses-zh.md':
+[PASS] Line 13: 'freeCodeCamp' -> https://chinese.freecodecamp.org
+[PASS] Line 18: '初学者的生成式 AI .NET - 一门课程' -> https://github.com/microsoft/Generative-AI-for-beginners-dotnet/tree/main/translations/zh (Extra: Microsoft (GitHub))
+[PASS] Line 19: '动手学深度学习' -> https://zh.d2l.ai/index.html (Extra: d2lzh)
+
+[SIMULATED] Deliberately triggered assertion failure as requested via --simulate-failure
+
+================================================================================
+SELF-TEST SUMMARY: Total=14, Passed=13, Failed=1
+================================================================================
+
+FAILURES DETECTED:
+  * Deliberately triggered simulated failure for verification
+(Exit code: 1)

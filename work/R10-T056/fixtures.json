@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fixture_01_valid_freecodecamp",
+    "description": "Valid freeCodeCamp entry from catalogue",
+    "filename": "fixture_01_valid_freecodecamp.md",
+    "input": "* [freeCodeCamp](https://chinese.freecodecamp.org)",
+    "expected_valid": true,
+    "expected_title": "freeCodeCamp",
+    "expected_url": "https://chinese.freecodecamp.org",
+    "expected_extra": null,
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_02_valid_generative_ai_dotnet",
+    "description": "Valid Microsoft Generative AI .NET entry from catalogue",
+    "filename": "fixture_02_valid_generative_ai_dotnet.md",
+    "input": "* [初学者的生成式 AI .NET - 一门课程](https://github.com/microsoft/Generative-AI-for-beginners-dotnet/tree/main/translations/zh) - Microsoft (GitHub)",
+    "expected_valid": true,
+    "expected_title": "初学者的生成式 AI .NET - 一门课程",
+    "expected_url": "https://github.com/microsoft/Generative-AI-for-beginners-dotnet/tree/main/translations/zh",
+    "expected_extra": "Microsoft (GitHub)",
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_03_valid_d2l",
+    "description": "Valid 动手学深度学习 entry from catalogue",
+    "filename": "fixture_03_valid_d2l.md",
+    "input": "* [动手学深度学习](https://zh.d2l.ai/index.html) - d2lzh",
+    "expected_valid": true,
+    "expected_title": "动手学深度学习",
+    "expected_url": "https://zh.d2l.ai/index.html",
+    "expected_extra": "d2lzh",
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_04_malformed_markdown_link",
+    "description": "Malformed Markdown link (space between ']' and '(' prohibited)",
+    "filename": "fixture_04_malformed_markdown_link.md",
+    "input": "* [freeCodeCamp] (https://chinese.freecodecamp.org)",
+    "expected_valid": false,
+    "expected_title": "freeCodeCamp",
+    "expected_url": "https://chinese.freecodecamp.org",
+    "expected_extra": null,
+    "expected_error_substring": "space between ']' and '(' is prohibited"
+  },
+  {
+    "id": "fixture_05_missing_url",
+    "description": "Missing URL in Markdown link",
+    "filename": "fixture_05_missing_url.md",
+    "input": "* [freeCodeCamp]()",
+    "expected_valid": false,
+    "expected_title": "freeCodeCamp",
+    "expected_url": "",
+    "expected_extra": null,
+    "expected_error_substring": "empty target URL"
+  },
+  {
+    "id": "fixture_06_invalid_url_scheme",
+    "description": "Invalid/unsupported URL scheme (ftp://)",
+    "filename": "fixture_06_invalid_url_scheme.md",
+    "input": "* [FTP Learning Resource](ftp://example.org/courses/intro.pdf)",
+    "expected_valid": false,
+    "expected_title": "FTP Learning Resource",
+    "expected_url": "ftp://example.org/courses/intro.pdf",
+    "expected_extra": null,
+    "expected_error_substring": "Unsupported URL scheme 'ftp'"
+  },
+  {
+    "id": "fixture_07_unicode_url",
+    "description": "Unicode URL containing Chinese characters in path and query",
+    "filename": "fixture_07_unicode_url.md",
+    "input": "* [机器学习导论](https://example.org/课程/机器学习?类别=入门)",
+    "expected_valid": true,
+    "expected_title": "机器学习导论",
+    "expected_url": "https://example.org/课程/机器学习?类别=入门",
+    "expected_extra": null,
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_08_query_and_fragment",
+    "description": "URL containing query parameters and anchor fragment",
+    "filename": "fixture_08_query_and_fragment.md",
+    "input": "* [Web 深度开发教程](https://example.org/course?topic=deep-learning&level=advanced#chapter-3) - Example Academy",
+    "expected_valid": true,
+    "expected_title": "Web 深度开发教程",
+    "expected_url": "https://example.org/course?topic=deep-learning&level=advanced#chapter-3",
+    "expected_extra": "Example Academy",
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_09_url_with_parentheses",
+    "description": "URL containing balanced parentheses inside path",
+    "filename": "fixture_09_url_with_parentheses.md",
+    "input": "* [Deep Learning Wikipedia](https://zh.wikipedia.org/wiki/深度学习_(神经网络)) - Wikipedia",
+    "expected_valid": true,
+    "expected_title": "Deep Learning Wikipedia",
+    "expected_url": "https://zh.wikipedia.org/wiki/深度学习_(神经网络)",
+    "expected_extra": "Wikipedia",
+    "expected_error_substring": null
+  },
+  {
+    "id": "fixture_10_incorrect_resource_row",
+    "description": "Incorrectly formatted resource row (uses '-' bullet instead of '*')",
+    "filename": "fixture_10_incorrect_resource_row.md",
+    "input": "- [freeCodeCamp](https://chinese.freecodecamp.org)",
+    "expected_valid": false,
+    "expected_title": "freeCodeCamp",
+    "expected_url": "https://chinese.freecodecamp.org",
+    "expected_extra": null,
+    "expected_error_substring": "must start with '* '"
+  }
+]
