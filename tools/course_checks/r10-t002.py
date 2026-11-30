@@ -63,6 +63,17 @@ def is_login_wall(url):
 
     return False
 
+def classify_error(error):
+    """Classifies network or HTTP exceptions."""
+    if error is None:
+        return "DIRECT_OK"
+    err_str = (str(type(error)) + " " + str(error)).lower()
+    if "timeout" in err_str:
+        return "TIMEOUT"
+    if any(term in err_str for term in ["reset", "connection", "temporary", "429", "503", "socket"]):
+        return "TRANSIENT_FAILURE"
+    return "FAILED"
+
 def classify_redirect_chain(hops, error=None, max_budget=5):
     """
     Classifies a sequence of hops based on status codes, hop count, and final target.
@@ -78,15 +89,24 @@ def classify_redirect_chain(hops, error=None, max_budget=5):
       - FAILED: Other 4xx/5xx or unresolvable error
     """
     if error:
-        err_str = str(error).lower()
-        if "timeout" in err_str:
-            return "TIMEOUT"
-        if any(term in err_str for term in ["reset", "connection", "temporary", "429", "503", "socket"]):
-            return "TRANSIENT_FAILURE"
-        return "FAILED"
+        return classify_error(error)
 
     if not hops:
         return "FAILED"
+
+    # Normalize hops whether passed as dicts or tuples
+    normalized_hops = []
+    for h in hops:
+        if isinstance(h, (tuple, list)):
+            code = h[0]
+            u = h[1] if len(h) > 1 else ""
+            loc = h[2] if len(h) > 2 else None
+            normalized_hops.append({"status": code, "url": u, "location": loc})
+        elif isinstance(h, dict):
+            normalized_hops.append(h)
+        else:
+            normalized_hops.append({"status": getattr(h, "status", 200), "url": str(h)})
+    hops = normalized_hops
 
     # Check for redirect loop first
     visited_urls = set()
