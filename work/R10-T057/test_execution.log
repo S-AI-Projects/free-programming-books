@@ -1,0 +1,118 @@
+$ python3 --version
+Python 3.13.9
+
+$ git --version
+git version 2.54.0 (Apple Git-157)
+
+$ python3 tools/course_checks/r10-t057.py --self-test
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T057 (Failure Classification)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline localhost & socket simulation)
+================================================================================
+
+--- [Part 1/2] Evaluating 7 Core Classification Fixtures ---
+[PASS] fixture_http_200: HTTP 200 — success
+       Result: HTTP 200 — success (Code: 200, Method: HEAD)
+[PASS] fixture_http_404: HTTP 404 — missing resource
+       Result: HTTP 404 — missing resource (Code: 404, Method: HEAD)
+[PASS] fixture_http_403: HTTP 403 — forbidden
+       Result: HTTP 403 — forbidden (Code: 403, Method: HEAD)
+[PASS] fixture_http_429: HTTP 429 — rate limited
+       Result: HTTP 429 — rate limited (Code: 429, Method: HEAD)
+[PASS] fixture_head_405_get_200: HEAD 405 followed by GET 200 — success using GET fallback
+       Result: HEAD 405 followed by GET 200 — success using GET fallback (Code: 200, Method: HEAD (405) -> GET (200))
+[PASS] fixture_timeout: Timeout — request timed out
+       Result: Timeout — request timed out (Code: None, Method: HEAD)
+[PASS] fixture_dns_failure: DNS failure — hostname resolution failed
+       Result: DNS failure — hostname resolution failed (Code: None, Method: HEAD)
+
+--- [Part 2/2] Validating Scoped Catalogue Entries & Line Numbers ---
+Extracted 3 scoped target entries from 'casts/free-podcasts-screencasts-tr.md':
+[PASS] Line 10: [codefiction](https://codefiction.tech) successfully parsed and mapped
+[PASS] Line 11: [devPod](https://devpod.org) successfully parsed and mapped
+[PASS] Line 12: [kodpod](https://kodpod.live) successfully parsed and mapped
+
+================================================================================
+SELF-TEST SUMMARY: Total=10, Passed=10, Failed=0
+================================================================================
+
+ALL OFFLINE SELF-TEST ASSERTIONS PASSED SUCCESSFULLY.
+(Exit code: 0)
+
+$ python3 tools/course_checks/r10-t057.py --self-test --simulate-failure
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T057 (Failure Classification)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline localhost & socket simulation)
+================================================================================
+
+--- [Part 1/2] Evaluating 7 Core Classification Fixtures ---
+[PASS] fixture_http_200: HTTP 200 — success
+       Result: HTTP 200 — success (Code: 200, Method: HEAD)
+[PASS] fixture_http_404: HTTP 404 — missing resource
+       Result: HTTP 404 — missing resource (Code: 404, Method: HEAD)
+[PASS] fixture_http_403: HTTP 403 — forbidden
+       Result: HTTP 403 — forbidden (Code: 403, Method: HEAD)
+[PASS] fixture_http_429: HTTP 429 — rate limited
+       Result: HTTP 429 — rate limited (Code: 429, Method: HEAD)
+[PASS] fixture_head_405_get_200: HEAD 405 followed by GET 200 — success using GET fallback
+       Result: HEAD 405 followed by GET 200 — success using GET fallback (Code: 200, Method: HEAD (405) -> GET (200))
+[PASS] fixture_timeout: Timeout — request timed out
+       Result: Timeout — request timed out (Code: None, Method: HEAD)
+[PASS] fixture_dns_failure: DNS failure — hostname resolution failed
+       Result: DNS failure — hostname resolution failed (Code: None, Method: HEAD)
+
+--- [Part 2/2] Validating Scoped Catalogue Entries & Line Numbers ---
+Extracted 3 scoped target entries from 'casts/free-podcasts-screencasts-tr.md':
+[PASS] Line 10: [codefiction](https://codefiction.tech) successfully parsed and mapped
+[PASS] Line 11: [devPod](https://devpod.org) successfully parsed and mapped
+[PASS] Line 12: [kodpod](https://kodpod.live) successfully parsed and mapped
+
+[SIMULATED] Deliberately triggered assertion failure as requested via --simulate-failure
+
+================================================================================
+SELF-TEST SUMMARY: Total=11, Passed=10, Failed=1
+================================================================================
+
+FAILURES DETECTED:
+  * Deliberately triggered simulated failure for verification
+(Exit code: 1)
+
+$ python3 tools/course_checks/r10-t057.py
+================================================================================
+R10-T057 Link Failure Classification Report: casts/free-podcasts-screencasts-tr.md
+Mode: Scoped (3 selected entries) | Timeout: 5.0s
+================================================================================
+
+[Line 10] codefiction
+  URL            : https://codefiction.tech
+  Classification : HTTP 200 — success
+  Status Code    : 200
+  Method Used    : HEAD
+  Details        : HTTP 200 OK via HEAD request (681.6ms)
+  Policy Action  : KEEP: Resource is accessible and verified.
+
+[Line 11] devPod
+  URL            : https://devpod.org
+  Classification : Other failure
+  Status Code    : N/A
+  Method Used    : HEAD
+  Details        : Network connection error (URLError): <urlopen error [Errno 54] Connection reset by peer> (305.3ms)
+  Policy Action  : INVESTIGATE: Non-standard error occurred. Requires manual review; do not remove automatically.
+
+[Line 12] kodpod
+  URL            : https://kodpod.live
+  Classification : DNS failure — hostname resolution failed
+  Status Code    : N/A
+  Method Used    : HEAD
+  Details        : DNS resolution failed: <urlopen error [Errno 8] nodename nor servname provided, or not known> (10.6ms)
+  Policy Action  : DO NOT REMOVE AUTOMATICALLY: Hostname resolution failed. Requires manual confirmation across multiple external networks and DNS servers before considering removal.
+
+--------------------------------------------------------------------------------
+Total Evaluated: 3
+IMPORTANT REPOSITORY POLICY:
+  * Never remove a catalogue entry automatically based on automated checker results.
+  * Only recommend removal after manual confirmation of a genuinely missing resource.
+--------------------------------------------------------------------------------
+(Exit code: 0)

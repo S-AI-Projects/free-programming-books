@@ -1,0 +1,9 @@
+{
+  "id": "fixture_timeout",
+  "name": "Timeout — request timed out",
+  "endpoint": "/timeout",
+  "timeout": 0.1,
+  "expected_classification": "Timeout — request timed out",
+  "expected_code": null,
+  "description": "Server latency or network packet drop exceeding the configured timeout threshold."
+}

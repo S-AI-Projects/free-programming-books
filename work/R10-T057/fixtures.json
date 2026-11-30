@@ -1,0 +1,65 @@
+[
+  {
+    "id": "fixture_http_200",
+    "name": "HTTP 200 — success",
+    "endpoint": "/200",
+    "timeout": 2.0,
+    "expected_classification": "HTTP 200 — success",
+    "expected_code": 200,
+    "description": "Standard accessible web resource returning HTTP 200 OK via HEAD request."
+  },
+  {
+    "id": "fixture_http_404",
+    "name": "HTTP 404 — missing resource",
+    "endpoint": "/404",
+    "timeout": 2.0,
+    "expected_classification": "HTTP 404 — missing resource",
+    "expected_code": 404,
+    "description": "Dead or moved web resource returning HTTP 404 Not Found via HEAD request."
+  },
+  {
+    "id": "fixture_http_403",
+    "name": "HTTP 403 — forbidden",
+    "endpoint": "/403",
+    "timeout": 2.0,
+    "expected_classification": "HTTP 403 — forbidden",
+    "expected_code": 403,
+    "description": "Resource protected by anti-bot, WAF, or access controls returning HTTP 403 Forbidden."
+  },
+  {
+    "id": "fixture_http_429",
+    "name": "HTTP 429 — rate limited",
+    "endpoint": "/429",
+    "timeout": 2.0,
+    "expected_classification": "HTTP 429 — rate limited",
+    "expected_code": 429,
+    "description": "Resource server applying rate limiting returning HTTP 429 Too Many Requests."
+  },
+  {
+    "id": "fixture_head_405_get_200",
+    "name": "HEAD 405 followed by GET 200 — success using GET fallback",
+    "endpoint": "/405_get_200",
+    "timeout": 2.0,
+    "expected_classification": "HEAD 405 followed by GET 200 — success using GET fallback",
+    "expected_code": 200,
+    "description": "Server disallows HEAD requests with HTTP 405 Method Not Allowed but succeeds with HTTP 200 via fallback GET."
+  },
+  {
+    "id": "fixture_timeout",
+    "name": "Timeout — request timed out",
+    "endpoint": "/timeout",
+    "timeout": 0.1,
+    "expected_classification": "Timeout — request timed out",
+    "expected_code": null,
+    "description": "Server latency or network packet drop exceeding the configured timeout threshold."
+  },
+  {
+    "id": "fixture_dns_failure",
+    "name": "DNS failure — hostname resolution failed",
+    "endpoint": "http://nonexistent-r10-t057-mock-domain.invalid",
+    "timeout": 2.0,
+    "expected_classification": "DNS failure — hostname resolution failed",
+    "expected_code": null,
+    "description": "Unregistered or non-resolvable domain causing getaddrinfo socket resolution failure."
+  }
+]

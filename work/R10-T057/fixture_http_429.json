@@ -1,0 +1,9 @@
+{
+  "id": "fixture_http_429",
+  "name": "HTTP 429 — rate limited",
+  "endpoint": "/429",
+  "timeout": 2.0,
+  "expected_classification": "HTTP 429 — rate limited",
+  "expected_code": 429,
+  "description": "Resource server applying rate limiting returning HTTP 429 Too Many Requests."
+}

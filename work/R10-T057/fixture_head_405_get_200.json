@@ -1,0 +1,9 @@
+{
+  "id": "fixture_head_405_get_200",
+  "name": "HEAD 405 followed by GET 200 — success using GET fallback",
+  "endpoint": "/405_get_200",
+  "timeout": 2.0,
+  "expected_classification": "HEAD 405 followed by GET 200 — success using GET fallback",
+  "expected_code": 200,
+  "description": "Server disallows HEAD requests with HTTP 405 Method Not Allowed but succeeds with HTTP 200 via fallback GET."
+}

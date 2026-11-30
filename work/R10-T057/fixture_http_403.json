@@ -1,0 +1,9 @@
+{
+  "id": "fixture_http_403",
+  "name": "HTTP 403 — forbidden",
+  "endpoint": "/403",
+  "timeout": 2.0,
+  "expected_classification": "HTTP 403 — forbidden",
+  "expected_code": 403,
+  "description": "Resource protected by anti-bot, WAF, or access controls returning HTTP 403 Forbidden."
+}
