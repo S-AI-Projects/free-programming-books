@@ -1,0 +1,112 @@
+$ python3 tools/course_checks/r10-t059.py --self-test
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T059 (Access Requirements)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline fixture evaluation)
+================================================================================
+
+--- [Part 1/2] Evaluating 8 Required Access Requirement Fixtures ---
+[PASS] fixture_01_public_free
+[PASS] fixture_02_login_required
+[PASS] fixture_03_registration_required
+[PASS] fixture_04_payment_required
+[PASS] fixture_05_environment_required
+[PASS] fixture_06_unavailable_inaccessible
+[PASS] fixture_07_missing_official_evidence
+[PASS] fixture_08_line_number_preservation
+[PASS] security_check_no_credentials_stored
+[PASS] target_entry_official_youtube_validation
+
+--- [Part 2/2] Validating Catalogue File and Live Scoped Entry ---
+[PASS] catalogue_target_entry_found
+[PASS] catalogue_entry_line_8_verified
+
+================================================================================
+SELF-TEST SUMMARY: Total=12, Passed=12, Failed=0
+================================================================================
+
+ALL OFFLINE SELF-TEST ASSERTIONS PASSED SUCCESSFULLY.
+[Exit Code: 0]
+
+--------------------------------------------------------------------------------
+
+$ python3 tools/course_checks/r10-t059.py --self-test --simulate-failure
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T059 (Access Requirements)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline fixture evaluation)
+================================================================================
+
+--- [Part 1/2] Evaluating 8 Required Access Requirement Fixtures ---
+[PASS] fixture_01_public_free
+[PASS] fixture_02_login_required
+[PASS] fixture_03_registration_required
+[PASS] fixture_04_payment_required
+[PASS] fixture_05_environment_required
+[PASS] fixture_06_unavailable_inaccessible
+[PASS] fixture_07_missing_official_evidence
+[PASS] fixture_08_line_number_preservation
+[PASS] security_check_no_credentials_stored
+[PASS] target_entry_official_youtube_validation
+
+--- [Part 2/2] Validating Catalogue File and Live Scoped Entry ---
+[PASS] catalogue_target_entry_found
+[PASS] catalogue_entry_line_8_verified
+
+[SIMULATED] Deliberately triggered assertion failure as requested via --simulate-failure
+
+================================================================================
+SELF-TEST SUMMARY: Total=13, Passed=12, Failed=1
+================================================================================
+
+FAILURES DETECTED:
+  * Deliberately triggered simulated failure for verification
+[Exit Code: 1]
+
+--------------------------------------------------------------------------------
+
+$ python3 tools/course_checks/r10-t059.py courses/free-courses-bg.md
+================================================================================
+R10-T059 Access Requirements Report: courses/free-courses-bg.md
+Selected Entry: 'Обектно ориентирано програмиране с PHP' (Line 8)
+URL: https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG
+Claimed Classification:  FREE
+Verified Classification: FREE
+Claim Supported:         True
+Has Official Evidence:   True
+Catalogue Action:        RETAIN_ENTRY
+================================================================================
+Verification Reasons & Evidence Details:
+  * Verified FREE: Official evidence confirms public accessibility without login, registration, payment, or proprietary environment.
+
+Official Evidence Reference:
+  Provider:      YouTube
+  Source/API:    https://www.youtube.com/oembed?url=https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG&format=json
+  Retrieved At:  2026-11-30T16:27:00Z
+  Summary:       YouTube public playlist with 32 videos viewable by anyone anonymously without sign-in, fees, or registration.
+--------------------------------------------------------------------------------
+[Exit Code: 0]
+
+--------------------------------------------------------------------------------
+
+$ python3 tools/course_checks/r10-t059.py courses/free-courses-bg.md --claim LOGIN_REQUIRED
+================================================================================
+R10-T059 Access Requirements Report: courses/free-courses-bg.md
+Selected Entry: 'Обектно ориентирано програмиране с PHP' (Line 8)
+URL: https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG
+Claimed Classification:  LOGIN_REQUIRED
+Verified Classification: UNVERIFIED
+Claim Supported:         False
+Has Official Evidence:   True
+Catalogue Action:        RETAIN_FOR_MANUAL_REVIEW
+================================================================================
+Verification Reasons & Evidence Details:
+  * Claim LOGIN_REQUIRED rejected: Official evidence does not substantiate login requirement.
+
+Official Evidence Reference:
+  Provider:      YouTube
+  Source/API:    https://www.youtube.com/oembed?url=https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG&format=json
+  Retrieved At:  2026-11-30T16:27:00Z
+  Summary:       YouTube public playlist with 32 videos viewable by anyone anonymously without sign-in, fees, or registration.
+--------------------------------------------------------------------------------
+[Exit Code: 0]

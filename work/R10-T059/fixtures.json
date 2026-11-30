@@ -1,0 +1,147 @@
+{
+  "assignment": "R10-T059",
+  "task": "Access Requirements Checker",
+  "selected_file": "courses/free-courses-bg.md",
+  "selected_entry": {
+    "title": "Обектно ориентирано програмиране с PHP",
+    "url": "https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG",
+    "line_number": 8,
+    "author": "Иван Ванков"
+  },
+  "fixtures": [
+    {
+      "id": "fixture_01_public_free",
+      "name": "Public resource requiring no login",
+      "claimed_classification": "FREE",
+      "expected_classification": "FREE",
+      "expected_claim_supported": true,
+      "expected_recommendation": "RETAIN_ENTRY",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "YouTube",
+        "endpoint_or_source": "https://www.youtube.com/oembed?url=https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG&format=json",
+        "http_status": 200,
+        "evidence_type": "provider_metadata",
+        "attributes": {
+          "is_public": true,
+          "unlisted": false,
+          "auth_required": false,
+          "registration_required": false,
+          "payment_required": false,
+          "environment_required": false
+        }
+      }
+    },
+    {
+      "id": "fixture_02_login_required",
+      "name": "Resource requiring login",
+      "claimed_classification": "LOGIN_REQUIRED",
+      "expected_classification": "LOGIN_REQUIRED",
+      "expected_claim_supported": true,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "LearningPlatform",
+        "endpoint_or_source": "https://example.com/api/course",
+        "http_status": 401,
+        "evidence_type": "provider_auth_metadata",
+        "attributes": {
+          "auth_required": true,
+          "login_provider": "OAuth2"
+        }
+      }
+    },
+    {
+      "id": "fixture_03_registration_required",
+      "name": "Resource requiring registration",
+      "claimed_classification": "REGISTRATION_REQUIRED",
+      "expected_classification": "REGISTRATION_REQUIRED",
+      "expected_claim_supported": true,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "CourseAcademy",
+        "endpoint_or_source": "https://example.org/course/signup",
+        "http_status": 200,
+        "evidence_type": "provider_terms",
+        "attributes": {
+          "registration_required": true,
+          "email_confirmation": true
+        }
+      }
+    },
+    {
+      "id": "fixture_04_payment_required",
+      "name": "Paid resource",
+      "claimed_classification": "PAYMENT_REQUIRED",
+      "expected_classification": "PAYMENT_REQUIRED",
+      "expected_claim_supported": true,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "PaywalledPlatform",
+        "endpoint_or_source": "https://example.com/pricing",
+        "http_status": 402,
+        "evidence_type": "provider_pricing_api",
+        "attributes": {
+          "payment_required": true,
+          "fee": "$29.99"
+        }
+      }
+    },
+    {
+      "id": "fixture_05_environment_required",
+      "name": "Resource requiring a particular environment",
+      "claimed_classification": "ENVIRONMENT_REQUIRED",
+      "expected_classification": "ENVIRONMENT_REQUIRED",
+      "expected_claim_supported": true,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "LabPlatform",
+        "endpoint_or_source": "https://example.com/system-requirements",
+        "http_status": 200,
+        "evidence_type": "system_prerequisites",
+        "attributes": {
+          "environment_required": true,
+          "required_os": "ProprietaryRTOS"
+        }
+      }
+    },
+    {
+      "id": "fixture_06_unavailable_inaccessible",
+      "name": "Unavailable or inaccessible resource",
+      "claimed_classification": "FREE",
+      "expected_classification": "UNVERIFIED",
+      "expected_claim_supported": false,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": true,
+      "official_evidence": {
+        "provider": "UnresponsiveHost",
+        "endpoint_or_source": "https://unresponsive.example.org",
+        "http_status": 504,
+        "evidence_type": "network_probe",
+        "attributes": {
+          "error": "Connection timed out"
+        }
+      }
+    },
+    {
+      "id": "fixture_07_missing_official_evidence",
+      "name": "Missing official evidence",
+      "claimed_classification": "FREE",
+      "expected_classification": "UNVERIFIED",
+      "expected_claim_supported": false,
+      "expected_recommendation": "RETAIN_FOR_MANUAL_REVIEW",
+      "has_official_evidence": false,
+      "official_evidence": null
+    },
+    {
+      "id": "fixture_08_line_number_preservation",
+      "name": "Valid source line number preservation",
+      "source_file": "courses/free-courses-bg.md",
+      "expected_line_number": 8,
+      "expected_title": "Обектно ориентирано програмиране с PHP"
+    }
+  ]
+}
