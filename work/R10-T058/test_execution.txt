@@ -1,0 +1,76 @@
+$ python3 tools/course_checks/r10-t058.py --self-test
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T058 (Ordering & Formatting)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline string & markdown validation)
+================================================================================
+
+--- [Part 1/2] Evaluating 7 Core Ordering & Formatting Fixtures ---
+[PASS] fixture_01_valid_dou_podcast: Valid DOU Podcast entry
+[PASS] fixture_02_valid_potestym_v_prodi: Valid Потестим в проді entry (Ukrainian Cyrillic Unicode)
+[PASS] fixture_03_malformed_entry: Malformed Markdown entry (space between ']' and '(' prohibited)
+[PASS] fixture_04_incorrect_heading_hierarchy: Incorrect heading hierarchy (level 2 '##' used instead of level 3 '###')
+[PASS] fixture_05_incorrect_entry_ordering: Incorrect entry ordering (Cyrillic entry placed before Latin entry)
+[PASS] fixture_06_valid_unicode_text: Valid non-English Unicode Ukrainian text preserved without mutation
+[PASS] fixture_07_valid_markdown_links_preserved: Valid Markdown link with percent-encoding, query, and fragment preserved
+
+--- [Part 2/2] Validating Scoped Section in Actual Catalogue File ---
+Parsed section '### Новини та розробка' at line 6:
+[PASS] Section heading line 6: valid level 3 heading hierarchy
+[PASS] Line 8: [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)
+[PASS] Line 9: [Потестим в проді](https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095) (Podcast)
+
+================================================================================
+SELF-TEST SUMMARY: Total=10, Passed=10, Failed=0
+================================================================================
+
+ALL OFFLINE SELF-TEST ASSERTIONS PASSED SUCCESSFULLY.
+[Exit Code: 0]
+
+--------------------------------------------------------------------------------
+
+$ python3 tools/course_checks/r10-t058.py --self-test --simulate-failure
+================================================================================
+RUNNING OFFLINE SELF-TEST SUITE: R10-T058 (Ordering & Formatting)
+Python Version: 3.13.9
+Internet Access Required: NO (100% offline string & markdown validation)
+================================================================================
+
+--- [Part 1/2] Evaluating 7 Core Ordering & Formatting Fixtures ---
+[PASS] fixture_01_valid_dou_podcast: Valid DOU Podcast entry
+[PASS] fixture_02_valid_potestym_v_prodi: Valid Потестим в проді entry (Ukrainian Cyrillic Unicode)
+[PASS] fixture_03_malformed_entry: Malformed Markdown entry (space between ']' and '(' prohibited)
+[PASS] fixture_04_incorrect_heading_hierarchy: Incorrect heading hierarchy (level 2 '##' used instead of level 3 '###')
+[PASS] fixture_05_incorrect_entry_ordering: Incorrect entry ordering (Cyrillic entry placed before Latin entry)
+[PASS] fixture_06_valid_unicode_text: Valid non-English Unicode Ukrainian text preserved without mutation
+[PASS] fixture_07_valid_markdown_links_preserved: Valid Markdown link with percent-encoding, query, and fragment preserved
+
+--- [Part 2/2] Validating Scoped Section in Actual Catalogue File ---
+Parsed section '### Новини та розробка' at line 6:
+[PASS] Section heading line 6: valid level 3 heading hierarchy
+[PASS] Line 8: [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)
+[PASS] Line 9: [Потестим в проді](https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095) (Podcast)
+
+[SIMULATED] Deliberately triggered assertion failure as requested via --simulate-failure
+
+================================================================================
+SELF-TEST SUMMARY: Total=11, Passed=10, Failed=1
+================================================================================
+
+FAILURES DETECTED:
+  * Deliberately triggered simulated failure for verification
+[Exit Code: 1]
+
+--------------------------------------------------------------------------------
+
+$ python3 tools/course_checks/r10-t058.py casts/free-podcasts-screencasts-uk.md
+================================================================================
+R10-T058 Ordering and Formatting Report: casts/free-podcasts-screencasts-uk.md
+Target Section: '### Новини та розробка' (Line 6)
+Overall Status: VALID
+================================================================================
+[PASS] Line 8: [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)
+[PASS] Line 9: [Потестим в проді](https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095) (Podcast)
+--------------------------------------------------------------------------------
+Total Entries Evaluated: 2, Section Valid: True
+[Exit Code: 0]

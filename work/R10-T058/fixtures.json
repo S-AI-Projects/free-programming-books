@@ -1,0 +1,73 @@
+[
+  {
+    "id": "fixture_01_valid_dou_podcast",
+    "name": "Valid DOU Podcast entry",
+    "filename": "fixture_01_valid_dou_podcast.md",
+    "input": "* [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)",
+    "expected_valid": true,
+    "expected_title": "DOU Podcast",
+    "expected_url": "https://soundcloud.com/doupodcast",
+    "expected_format": "Podcast",
+    "expected_error": null
+  },
+  {
+    "id": "fixture_02_valid_potestym_v_prodi",
+    "name": "Valid Потестим в проді entry (Ukrainian Cyrillic Unicode)",
+    "filename": "fixture_02_valid_potestym_v_prodi.md",
+    "input": "* [Потестим в проді](https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095) (Podcast)",
+    "expected_valid": true,
+    "expected_title": "Потестим в проді",
+    "expected_url": "https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095",
+    "expected_format": "Podcast",
+    "expected_error": null
+  },
+  {
+    "id": "fixture_03_malformed_entry",
+    "name": "Malformed Markdown entry (space between ']' and '(' prohibited)",
+    "filename": "fixture_03_malformed_entry.md",
+    "input": "* [DOU Podcast] (https://soundcloud.com/doupodcast) (Podcast)",
+    "expected_valid": false,
+    "expected_title": "DOU Podcast",
+    "expected_url": "https://soundcloud.com/doupodcast",
+    "expected_format": "Podcast",
+    "expected_error": "space between ']' and '(' is prohibited"
+  },
+  {
+    "id": "fixture_04_incorrect_heading_hierarchy",
+    "name": "Incorrect heading hierarchy (level 2 '##' used instead of level 3 '###')",
+    "filename": "fixture_04_incorrect_heading_hierarchy.md",
+    "input_markdown": "### Index\n\n* [Новини та розробка](#новини-та-розробка)\n\n\n## Новини та розробка\n\n* [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)\n",
+    "expected_valid": false,
+    "expected_error": "Heading hierarchy violation"
+  },
+  {
+    "id": "fixture_05_incorrect_entry_ordering",
+    "name": "Incorrect entry ordering (Cyrillic entry placed before Latin entry)",
+    "filename": "fixture_05_incorrect_entry_ordering.md",
+    "input_markdown": "### Index\n\n* [Новини та розробка](#новини-та-розробка)\n\n\n### Новини та розробка\n\n* [Потестим в проді](https://podcasts.apple.com/ua/podcast/%D0%BF%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D0%BC-%D0%B2-%D0%BF%D1%80%D0%BE%D0%B4%D1%96/id1528104095) (Podcast)\n* [DOU Podcast](https://soundcloud.com/doupodcast) (Podcast)\n",
+    "expected_valid": false,
+    "expected_error": "Alphabetical ordering violation"
+  },
+  {
+    "id": "fixture_06_valid_unicode_text",
+    "name": "Valid non-English Unicode Ukrainian text preserved without mutation",
+    "filename": "fixture_06_valid_unicode_text.md",
+    "input": "* [Асинхронний Python та хмарна архітектура](https://example.com/podcast) (Podcast)",
+    "expected_valid": true,
+    "expected_title": "Асинхронний Python та хмарна архітектура",
+    "expected_url": "https://example.com/podcast",
+    "expected_format": "Podcast",
+    "expected_error": null
+  },
+  {
+    "id": "fixture_07_valid_markdown_links_preserved",
+    "name": "Valid Markdown link with percent-encoding, query, and fragment preserved",
+    "filename": "fixture_07_valid_markdown_links_preserved.md",
+    "input": "* [DOU Podcast Specials](https://soundcloud.com/doupodcast/sets/tech-trends?season=2026#ep-12) (Podcast)",
+    "expected_valid": true,
+    "expected_title": "DOU Podcast Specials",
+    "expected_url": "https://soundcloud.com/doupodcast/sets/tech-trends?season=2026#ep-12",
+    "expected_format": "Podcast",
+    "expected_error": null
+  }
+]
