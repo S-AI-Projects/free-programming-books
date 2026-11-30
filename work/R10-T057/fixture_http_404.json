@@ -1,0 +1,9 @@
+{
+  "id": "fixture_http_404",
+  "name": "HTTP 404 — missing resource",
+  "endpoint": "/404",
+  "timeout": 2.0,
+  "expected_classification": "HTTP 404 — missing resource",
+  "expected_code": 404,
+  "description": "Dead or moved web resource returning HTTP 404 Not Found via HEAD request."
+}

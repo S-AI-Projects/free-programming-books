@@ -1,0 +1,9 @@
+{
+  "id": "fixture_dns_failure",
+  "name": "DNS failure — hostname resolution failed",
+  "endpoint": "http://nonexistent-r10-t057-mock-domain.invalid",
+  "timeout": 2.0,
+  "expected_classification": "DNS failure — hostname resolution failed",
+  "expected_code": null,
+  "description": "Unregistered or non-resolvable domain causing getaddrinfo socket resolution failure."
+}
