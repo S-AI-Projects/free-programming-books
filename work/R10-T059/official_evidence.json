@@ -1,0 +1,41 @@
+{
+  "target_entry": {
+    "file": "courses/free-courses-bg.md",
+    "line_number": 8,
+    "title": "Обектно ориентирано програмиране с PHP",
+    "url": "https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG",
+    "author": "Иван Ванков (gatakka)"
+  },
+  "official_evidence": {
+    "provider": "YouTube (Alphabet Inc.)",
+    "platform_oembed_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/playlist?list=PL1zMmEDXa_Z8uHtKAl-zSrBFDRNq8JDFG&format=json",
+    "retrieved_at": "2026-11-30T16:27:00Z",
+    "http_status": 200,
+    "metadata": {
+      "playlist_title": "PHP OOP - Иван Ванков (gatakka)",
+      "channel_name": "Видео Уроци - България",
+      "channel_id": "UCHHYYNhfhHC4HBMmjDf5cgQ",
+      "number_of_videos": 32,
+      "privacy_status": "public",
+      "unlisted": false,
+      "family_safe": true
+    },
+    "access_verification": {
+      "authentication_required": false,
+      "registration_required": false,
+      "payment_required": false,
+      "freely_accessible": true,
+      "environment_required": false,
+      "required_environment_details": "Standard HTML5 web browser, no proprietary software or plugins required",
+      "access_restrictions": "None (globally accessible without geo-blocking or membership paywall)"
+    },
+    "verified_classification": "FREE",
+    "credential_protection": {
+      "passwords_stored": false,
+      "tokens_stored": false,
+      "cookies_stored": false,
+      "api_keys_stored": false
+    },
+    "recommendation": "RETAIN_ENTRY"
+  }
+}
