@@ -1,0 +1,105 @@
+{
+  "assignment": "R10-T060",
+  "task": "Maintenance Workflow Checker and Scoped Report Generator",
+  "selected_file": "books/free-programming-books-th.md",
+  "selected_entries": [
+    {
+      "id": "spark_internals",
+      "title": "Spark Internals",
+      "url": "https://github.com/JerryLead/SparkInternals/tree/HEAD/markdown/thai",
+      "line_number": 15,
+      "section": "### Apache Spark",
+      "section_line": 13,
+      "author": "Lijie Xu, Bhuridech Sudsee"
+    },
+    {
+      "id": "csharp_lesson",
+      "title": "บทเรียนภาษา C#",
+      "url": "http://marcuscode.com/lang/csharp",
+      "line_number": 20,
+      "section": "### <a id=\"csharp\"></a>C\\#",
+      "section_line": 18,
+      "author": "MarcusCode"
+    },
+    {
+      "id": "game_design_ai",
+      "title": "AI และ Claude Code สำหรับงานออกแบบเกมในทางปฏิบัติ",
+      "url": "https://github.com/eremes81/game-design-ai-practice-th",
+      "line_number": 25,
+      "section": "### Game Development",
+      "section_line": 23,
+      "author": "Minsoo Lee"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fixture_01_all_three_valid_entries",
+      "description": "All three valid selected entries are located in books/free-programming-books-th.md",
+      "expected_lines": [15, 20, 25],
+      "expected_found": true
+    },
+    {
+      "id": "fixture_02_missing_selected_entry",
+      "description": "Handles catalogue missing one or more of the scoped entries",
+      "expected_found": false,
+      "expected_missing_count": 2
+    },
+    {
+      "id": "fixture_03_malformed_markdown",
+      "description": "Detects invalid Markdown syntax such as illegal whitespace between ']' and '('",
+      "input": "* [Spark Internals] (https://github.com/...) - Invalid space",
+      "expected_defect": "whitespace_between_bracket_and_parenthesis"
+    },
+    {
+      "id": "fixture_04_incorrect_url",
+      "description": "Detects unparseable or unsupported URL schemes",
+      "input": "htt://broken-url/without-scheme",
+      "expected_valid_scheme": false
+    },
+    {
+      "id": "fixture_05_missing_source_line_number",
+      "description": "Verifies that entries missing line index trigger validation warnings",
+      "expected_line_number": null
+    },
+    {
+      "id": "fixture_06_verified_working_resource",
+      "description": "Evaluates working entry returning HTTP 200 without redirect",
+      "expected_action": "RETAIN_ENTRY",
+      "expected_status": "ACTIVE"
+    },
+    {
+      "id": "fixture_07_unverified_resource",
+      "description": "Evaluates resource with unverified access status",
+      "expected_action": "RETAIN_FOR_MANUAL_REVIEW",
+      "expected_status": "UNVERIFIED_PENDING_REVIEW"
+    },
+    {
+      "id": "fixture_08_resource_with_redirect",
+      "description": "Evaluates entry with HTTP to HTTPS redirect",
+      "input_url": "http://marcuscode.com/lang/csharp",
+      "target_url": "https://marcuscode.com/lang/csharp",
+      "expected_action": "UPGRADE_TO_HTTPS",
+      "expected_status": "NEEDS_HTTPS_UPDATE"
+    },
+    {
+      "id": "fixture_09_temporary_request_failure",
+      "description": "Handles transient 503 or network timeout without removal",
+      "input_status": 503,
+      "expected_action": "RETAIN_FOR_MANUAL_REVIEW",
+      "prohibited_action": "REMOVE_ENTRY"
+    },
+    {
+      "id": "fixture_10_manual_decision_recorded",
+      "description": "Records maintainer human verification decision",
+      "decision_status": "UPGRADE_HTTPS_APPROVED",
+      "decision_by": "Lead Maintainer"
+    },
+    {
+      "id": "fixture_11_before_after_comparison",
+      "description": "Compares before-state metadata vs after-state metadata preserving line number",
+      "before_url": "http://marcuscode.com/lang/csharp",
+      "after_target_url": "https://marcuscode.com/lang/csharp",
+      "line_number": 20
+    }
+  ]
+}
